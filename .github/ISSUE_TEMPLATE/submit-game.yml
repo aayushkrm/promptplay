@@ -1,0 +1,53 @@
+name: Submit a game
+description: Add a vibe-coded game to PromptPlay.
+title: "New game: "
+labels: ["new-game"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Game title
+    validations:
+      required: true
+  - type: input
+    id: play-url
+    attributes:
+      label: Play link
+      description: The link where people play the game in a browser.
+    validations:
+      required: true
+  - type: input
+    id: source-url
+    attributes:
+      label: Source link
+      description: The code link, if you have one. Leave empty if not.
+  - type: input
+    id: built-with
+    attributes:
+      label: Built with
+      description: "The AI tools you used, such as Claude, ChatGPT, Codex, Cursor, Gemini."
+    validations:
+      required: true
+  - type: input
+    id: genre
+    attributes:
+      label: Genre
+      description: "One word, such as Puzzle, Racing, Shooter."
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: One or two sentences. Say what the player does.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The game plays in a browser and the link works.
+          required: true
+        - label: AI wrote most of the code.
+          required: true
+        - label: The game is free to play, with no sign-up wall.
+          required: true
