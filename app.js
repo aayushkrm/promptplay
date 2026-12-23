@@ -50,12 +50,53 @@ function el(tag, className, text) {
   return node;
 }
 
+const TILE_COLORS = [
+  [/action|platformer/, ["#ff3b30", "#ff8a00"]],
+  [/racing|driving/, ["#00c2ff", "#0066ff"]],
+  [/shooter|fps/, ["#e01e37", "#7a0c1e"]],
+  [/puzzle|word|quiz/, ["#8b5cf6", "#4c1d95"]],
+  [/arcade/, ["#ec4899", "#7c3aed"]],
+  [/simulation|builder|tycoon/, ["#2dd4bf", "#0f766e"]],
+  [/rpg|adventure/, ["#f59e0b", "#b45309"]],
+  [/horror/, ["#7c3aed", "#111827"]],
+  [/strategy|rts|moba/, ["#34d399", "#065f46"]],
+  [/card|board/, ["#818cf8", "#3730a3"]],
+  [/sports/, ["#22c55e", "#15803d"]],
+  [/flight|space/, ["#7dd3fc", "#0369a1"]],
+  [/exploration|open world|sandbox/, ["#a78bfa", "#4338ca"]],
+  [/music|rhythm/, ["#f472b6", "#9d174d"]],
+  [/comedy|party/, ["#facc15", "#a16207"]],
+];
+
+function tileColors(genre) {
+  const g = (genre || "").toLowerCase();
+  for (const [pattern, colors] of TILE_COLORS) {
+    if (pattern.test(g)) return colors;
+  }
+  return ["#8b5cf6", "#312e81"];
+}
+
+function monogram(title) {
+  const words = String(title || "?").replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
+  if (!words.length) return "?";
+  if (/^\d/.test(words[0])) return words[0].slice(0, 2).toUpperCase();
+  return words.slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+}
+
 function renderCard(game) {
   const card = el("article", "card");
 
-  card.appendChild(el("span", "genre", game.genre || "Game"));
-  card.appendChild(el("h3", null, game.title));
-  card.appendChild(el("p", null, game.description));
+  const tile = el("div", "tile");
+  const [c1, c2] = tileColors(game.genre);
+  tile.style.background = "linear-gradient(135deg, " + c1 + ", " + c2 + ")";
+  tile.appendChild(el("span", "tile-genre", game.genre || "Game"));
+  tile.appendChild(el("span", "tile-mono", monogram(game.title)));
+  card.appendChild(tile);
+
+  const body = el("div", "card-body");
+  card.appendChild(body);
+  body.appendChild(el("h3", null, game.title));
+  body.appendChild(el("p", null, game.description));
 
   const badges = el("div", "badges");
   const tools = game.builtWith || [];
@@ -64,10 +105,10 @@ function renderCard(game) {
   } else {
     badges.appendChild(el("span", "badge muted", "Tool not stated"));
   }
-  card.appendChild(badges);
+  body.appendChild(badges);
 
   const links = el("div", "card-links");
-  const play = el("a", "play", "Play →");
+  const play = el("a", "play", "Play now →");
   play.href = game.playUrl;
   play.target = "_blank";
   play.rel = "noopener";
@@ -89,7 +130,7 @@ function renderCard(game) {
     post.rel = "noopener";
     links.appendChild(post);
   }
-  card.appendChild(links);
+  body.appendChild(links);
 
   return card;
 }

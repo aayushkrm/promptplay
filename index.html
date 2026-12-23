@@ -10,89 +10,178 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#top">PromptPlay</a>
-    <nav aria-label="Main">
+    <nav class="header-nav" aria-label="Main">
       <a href="#games">Games</a>
       <a href="#how">How it works</a>
-      <a href="#submit">Submit a game</a>
-      <a href="https://github.com/aayushkrm/promptplay" target="_blank" rel="noopener">GitHub</a>
+      <a href="#submit">Submit</a>
     </nav>
+    <a class="brand" href="#top" aria-label="PromptPlay home">PromptPlay<span class="brand-star" aria-hidden="true">★</span></a>
+    <div class="header-actions">
+      <a href="https://github.com/aayushkrm/promptplay" target="_blank" rel="noopener">GitHub</a>
+      <a class="header-cta" href="#submit">Submit a game</a>
+    </div>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <p class="eyebrow">Vibe-coded games</p>
-      <h1>Games people built by talking to AI.</h1>
-      <p class="lede">
-        PromptPlay collects browser games people made with Claude, ChatGPT, Codex, Cursor,
-        and other AI tools. Open a card. Play the game. You need no download.
-      </p>
-      <p class="hero-actions">
-        <a class="button primary" href="#games">Browse games</a>
-        <a class="button" href="#submit">Submit your game</a>
-      </p>
-      <p class="stats"><strong id="game-count">…</strong> games listed · Play in your browser</p>
-    </section>
-
-    <section id="games" class="section" aria-labelledby="games-heading">
-      <h2 id="games-heading">Play a game</h2>
-      <div class="controls">
-        <label class="search">
-          <span class="visually-hidden">Search games</span>
-          <input id="search" type="search" placeholder="Search games, tools, genres…" autocomplete="off">
-        </label>
-        <div class="chips" role="group" aria-label="Filter by AI tool">
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="claude" aria-pressed="false">Claude</button>
-          <button type="button" data-filter="openai" aria-pressed="false">ChatGPT &amp; Codex</button>
-          <button type="button" data-filter="cursor" aria-pressed="false">Cursor</button>
-          <button type="button" data-filter="gemini" aria-pressed="false">Gemini</button>
-          <button type="button" data-filter="other" aria-pressed="false">Other</button>
-        </div>
+    <section class="hero" aria-labelledby="hero-heading">
+      <svg class="hero-art" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#070418"/>
+            <stop offset="0.34" stop-color="#25124d"/>
+            <stop offset="0.55" stop-color="#6d256e"/>
+            <stop offset="0.72" stop-color="#d84f6f"/>
+            <stop offset="0.88" stop-color="#f79a4b"/>
+            <stop offset="1" stop-color="#f7a44a"/>
+          </linearGradient>
+          <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe29a"/>
+            <stop offset="0.55" stop-color="#ffb35c"/>
+            <stop offset="1" stop-color="#ff5e78"/>
+          </linearGradient>
+          <mask id="sunMask">
+            <circle cx="1052" cy="512" r="205" fill="#fff"/>
+            <rect x="820" y="548" width="470" height="7" fill="#000"/>
+            <rect x="820" y="578" width="470" height="11" fill="#000"/>
+            <rect x="820" y="614" width="470" height="16" fill="#000"/>
+            <rect x="820" y="656" width="470" height="22" fill="#000"/>
+          </mask>
+        </defs>
+        <rect width="1440" height="810" fill="url(#sky)"/>
+        <g fill="#ffffff">
+          <circle cx="120" cy="90" r="2" opacity="0.8"/><circle cx="300" cy="150" r="1.6" opacity="0.5"/>
+          <circle cx="480" cy="70" r="2" opacity="0.7"/><circle cx="640" cy="130" r="1.5" opacity="0.5"/>
+          <circle cx="760" cy="60" r="2" opacity="0.8"/><circle cx="1250" cy="110" r="1.8" opacity="0.6"/>
+          <circle cx="1350" cy="200" r="2.2" opacity="0.7"/><circle cx="90" cy="260" r="1.6" opacity="0.45"/>
+          <circle cx="520" cy="220" r="1.6" opacity="0.5"/><circle cx="1180" cy="300" r="1.5" opacity="0.4"/>
+        </g>
+        <circle cx="1052" cy="512" r="205" fill="url(#sunGrad)" mask="url(#sunMask)"/>
+        <path d="M0 620 L0 560 L90 560 L90 590 L170 590 L170 535 L260 535 L260 600 L340 600 L340 565 L430 565 L430 610 L520 610 L520 550 L610 550 L610 605 L700 605 L700 575 L790 575 L790 615 L880 615 L880 560 L970 560 L970 600 L1060 600 L1060 570 L1150 570 L1150 610 L1240 610 L1240 555 L1330 555 L1330 600 L1440 600 L1440 620 Z" fill="#1b0f38" opacity="0.92"/>
+        <path d="M0 810 L0 660 L130 660 L130 625 L240 625 L240 675 L360 675 L360 640 L500 640 L500 685 L650 685 L650 650 L770 650 L770 690 L920 690 L920 645 L1040 645 L1040 685 L1180 685 L1180 635 L1300 635 L1300 680 L1440 680 L1440 810 Z" fill="#07030f"/>
+        <g stroke="#ff5e78" stroke-width="2">
+          <line x1="0" y1="712" x2="1440" y2="712" opacity="0.35"/>
+          <line x1="0" y1="742" x2="1440" y2="742" opacity="0.28"/>
+          <line x1="0" y1="778" x2="1440" y2="778" opacity="0.2"/>
+          <g opacity="0.3">
+            <line x1="1052" y1="690" x2="-200" y2="810"/>
+            <line x1="1052" y1="690" x2="240" y2="810"/>
+            <line x1="1052" y1="690" x2="620" y2="810"/>
+            <line x1="1052" y1="690" x2="1052" y2="810"/>
+            <line x1="1052" y1="690" x2="1480" y2="810"/>
+            <line x1="1052" y1="690" x2="1900" y2="810"/>
+          </g>
+        </g>
+      </svg>
+      <div class="hero-inner">
+        <p class="eyebrow">The vibe-coded games library</p>
+        <h1 id="hero-heading">Made by AI.<br><span class="outline">Played by you.</span></h1>
+        <p class="lede">
+          PromptPlay collects browser games people built with Claude, ChatGPT, Codex, Cursor,
+          and Gemini. No download. No sign-up. Just press play.
+        </p>
+        <p class="hero-actions">
+          <a class="button light" href="#games">Browse the games</a>
+          <a class="button red" href="#submit">Submit your game</a>
+        </p>
+        <dl class="hero-stats">
+          <div><dt><strong id="game-count">…</strong></dt><dd>Games listed</dd></div>
+          <div><dt><strong>100%</strong></dt><dd>Play in your browser</dd></div>
+          <div><dt><strong>X + Reddit</strong></dt><dd>New finds every update</dd></div>
+        </dl>
       </div>
-      <p id="result-count" class="result-count" aria-live="polite"></p>
-      <p id="load-error" class="notice" hidden>
-        The game list did not load. Start a local server and try again:
-        <code>python3 -m http.server 8000</code>
-      </p>
-      <div id="grid" class="grid"></div>
-      <p class="show-more-row"><button id="show-more" type="button" class="button" hidden>Show more games</button></p>
-      <p id="empty" class="notice" hidden>No game matches your search. Try a different word or filter.</p>
-      <noscript><p class="notice">Turn on JavaScript to load the game list. Or open <a href="games.json">games.json</a>.</p></noscript>
     </section>
 
-    <section id="how" class="section" aria-labelledby="how-heading">
-      <h2 id="how-heading">How vibe coding works</h2>
-      <ol class="steps">
-        <li>
-          <strong>Describe the game.</strong>
-          <span>Tell the AI what to build, in plain words.</span>
-        </li>
-        <li>
-          <strong>Play and fix.</strong>
-          <span>Play the game. Tell the AI what feels wrong. Repeat.</span>
-        </li>
-        <li>
-          <strong>Ship the link.</strong>
-          <span>Put the game on the web. Share the link with other people.</span>
-        </li>
-      </ol>
-    </section>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Claude ★ ChatGPT ★ Codex ★ Cursor ★ Gemini ★ One prompt ★ Play free ★&nbsp;</span>
+        <span>Claude ★ ChatGPT ★ Codex ★ Cursor ★ Gemini ★ One prompt ★ Play free ★&nbsp;</span>
+      </div>
+    </div>
 
-    <section id="submit" class="section submit" aria-labelledby="submit-heading">
-      <h2 id="submit-heading">Built a game with AI?</h2>
-      <p>Add your game to this list. The game must play in a browser. The AI must write most of the code.
-        Tell us which tool you used.</p>
-      <p>
-        <a class="button primary" href="https://github.com/aayushkrm/promptplay/issues/new/choose" target="_blank" rel="noopener">Open the submit form</a>
-        <a class="button" href="https://github.com/aayushkrm/promptplay/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Read the guide</a>
-      </p>
-    </section>
+    <div class="wrap">
+      <section id="games" class="section" aria-labelledby="games-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow red">The library</p>
+            <h2 id="games-heading">Browse games</h2>
+          </div>
+          <p id="result-count" class="result-count" aria-live="polite"></p>
+        </div>
+        <div class="controls">
+          <label class="search">
+            <span class="visually-hidden">Search games</span>
+            <input id="search" type="search" placeholder="Search games, tools, genres…" autocomplete="off">
+          </label>
+          <div class="chips" role="group" aria-label="Filter by AI tool">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="claude" aria-pressed="false">Claude</button>
+            <button type="button" data-filter="openai" aria-pressed="false">ChatGPT &amp; Codex</button>
+            <button type="button" data-filter="cursor" aria-pressed="false">Cursor</button>
+            <button type="button" data-filter="gemini" aria-pressed="false">Gemini</button>
+            <button type="button" data-filter="other" aria-pressed="false">Other</button>
+          </div>
+        </div>
+        <p id="load-error" class="notice" hidden>
+          The game list did not load. Start a local server and try again:
+          <code>python3 -m http.server 8000</code>
+        </p>
+        <div id="grid" class="grid"></div>
+        <p id="empty" class="notice" hidden>No game matches your search. Try a different word or filter.</p>
+        <p class="show-more-row"><button id="show-more" type="button" class="button light" hidden>Show more games</button></p>
+        <noscript><p class="notice">Turn on JavaScript to load the game list. Or open <a href="games.json">games.json</a>.</p></noscript>
+      </section>
+
+      <section id="how" class="section" aria-labelledby="how-heading">
+        <p class="eyebrow red">No engine. No problem.</p>
+        <h2 id="how-heading">How vibe coding works</h2>
+        <ol class="steps">
+          <li>
+            <strong>Describe the game.</strong>
+            <span>Tell the AI what to build, in plain words.</span>
+          </li>
+          <li>
+            <strong>Play and fix.</strong>
+            <span>Play the game. Tell the AI what feels wrong. Repeat.</span>
+          </li>
+          <li>
+            <strong>Ship the link.</strong>
+            <span>Put the game on the web. Share the link with other people.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section id="submit" class="submit" aria-labelledby="submit-heading">
+        <p class="eyebrow">Your turn</p>
+        <h2 id="submit-heading">Built a game with AI?</h2>
+        <p>Add your game to this list. The game must play in a browser. The AI must write most of the code.
+          Tell us which tool you used.</p>
+        <p class="submit-actions">
+          <a class="button light" href="https://github.com/aayushkrm/promptplay/issues/new/choose" target="_blank" rel="noopener">Open the submit form</a>
+          <a class="button ghost-light" href="https://github.com/aayushkrm/promptplay/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Read the guide</a>
+        </p>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <p>PromptPlay is a list. Each game belongs to its maker.</p>
-    <p>Site and list: MIT License. See <a href="https://github.com/aayushkrm/promptplay/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>.</p>
+    <p class="footer-word" aria-hidden="true">PromptPlay</p>
+    <div class="footer-cols">
+      <nav aria-label="Explore">
+        <h3>Explore</h3>
+        <a href="#games">Games</a>
+        <a href="#how">How it works</a>
+        <a href="#submit">Submit a game</a>
+      </nav>
+      <nav aria-label="Project">
+        <h3>Project</h3>
+        <a href="https://github.com/aayushkrm/promptplay" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/aayushkrm/promptplay/issues/new/choose" target="_blank" rel="noopener">Submit form</a>
+        <a href="https://github.com/aayushkrm/promptplay/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Guide</a>
+        <a href="https://github.com/aayushkrm/promptplay/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+      </nav>
+      <p class="footer-note">PromptPlay is a list. Each game belongs to its maker.<br>Site and list: MIT License.</p>
+    </div>
+    <p class="footer-legal">© 2026 PromptPlay contributors. Play links go to the makers’ own sites.</p>
   </footer>
 
   <script src="app.js"></script>
