@@ -8,6 +8,18 @@ const errorNote = document.getElementById("load-error");
 const resultCount = document.getElementById("result-count");
 const gameCount = document.getElementById("game-count");
 const moreButton = document.getElementById("show-more");
+const featuredRail = document.getElementById("featured-rail");
+const toTopButton = document.getElementById("to-top");
+
+const FEATURED_TITLES = [
+  "A Game About Capybaras Delivering Food",
+  "Shards of Stone",
+  "Eyrie",
+  "1 in 8 Billion",
+  "DOOMscroll",
+  "Krampusnacht",
+  "A Day on the Coral Reef",
+];
 
 let games = [];
 let activeFilter = "all";
@@ -93,6 +105,8 @@ function renderCard(game) {
     const img = el("img", "tile-img");
     img.loading = "lazy";
     img.decoding = "async";
+    img.width = 800;
+    img.height = 500;
     img.alt = "";
     img.src = game.thumbnail;
     img.addEventListener("error", () => img.remove());
@@ -144,10 +158,69 @@ function renderCard(game) {
   return card;
 }
 
+function renderFeatured() {
+  const byTitle = new Map(games.map((g) => [g.title, g]));
+  const cards = [];
+  FEATURED_TITLES.forEach((title, index) => {
+    const game = byTitle.get(title);
+    if (!game) return;
+
+    const card = el("article", "featured-card");
+    const [c1, c2] = tileColors(game.genre);
+    card.style.background = "linear-gradient(135deg, " + c1 + ", " + c2 + ")";
+
+    if (game.thumbnail) {
+      const img = el("img", "featured-img");
+      img.decoding = "async";
+      img.width = 800;
+      img.height = 500;
+      img.alt = "";
+      if (index === 0) {
+        img.loading = "eager";
+        img.fetchPriority = "high";
+      } else {
+        img.loading = "lazy";
+      }
+      img.src = game.thumbnail;
+      img.addEventListener("error", () => img.remove());
+      card.appendChild(img);
+    }
+
+    const info = el("div", "featured-info");
+    const tags = el("div", "featured-tags");
+    tags.appendChild(el("span", "f-tag", "★ Featured"));
+    tags.appendChild(el("span", "f-genre", game.genre || "Game"));
+    info.appendChild(tags);
+    info.appendChild(el("h3", null, game.title));
+    info.appendChild(el("p", null, game.description));
+
+    const links = el("div", "card-links");
+    const play = el("a", "play", "Play now →");
+    play.href = game.playUrl;
+    play.target = "_blank";
+    play.rel = "noopener";
+    play.setAttribute("aria-label", "Play " + game.title);
+    links.appendChild(play);
+    const tools = (game.builtWith || []).join(" · ");
+    if (tools) links.appendChild(el("span", "f-tools", tools));
+    info.appendChild(links);
+
+    card.appendChild(info);
+    cards.push(card);
+  });
+  featuredRail.replaceChildren(...cards);
+}
+
 function render() {
   const filtered = games.filter(matches);
   const visible = filtered.slice(0, visibleLimit);
-  grid.replaceChildren(...visible.map(renderCard));
+  grid.replaceChildren(
+    ...visible.map((game, index) => {
+      const card = renderCard(game);
+      card.style.animationDelay = Math.min(index * 35, 420) + "ms";
+      return card;
+    }),
+  );
   emptyNote.hidden = filtered.length > 0;
   moreButton.hidden = visible.length >= filtered.length;
   resultCount.textContent =
@@ -167,9 +240,29 @@ chips.forEach((chip) => {
   });
 });
 
+let searchTimer = null;
 searchInput.addEventListener("input", () => {
-  visibleLimit = 60;
-  render();
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    visibleLimit = 60;
+    render();
+  }, 120);
+});
+
+const initialQuery = new URLSearchParams(window.location.search).get("q");
+if (initialQuery) searchInput.value = initialQuery;
+
+window.addEventListener(
+  "scroll",
+  () => {
+    toTopButton.hidden = window.scrollY < 700;
+  },
+  { passive: true },
+);
+
+toTopButton.addEventListener("click", () => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 });
 
 moreButton.addEventListener("click", () => {
@@ -177,7 +270,7 @@ moreButton.addEventListener("click", () => {
   render();
 });
 
-fetch("games.json", { cache: "no-store" })
+fetch("games.json")
   .then((res) => {
     if (!res.ok) throw new Error("HTTP " + res.status);
     return res.json();
@@ -185,10 +278,13 @@ fetch("games.json", { cache: "no-store" })
   .then((data) => {
     games = Array.isArray(data) ? data : [];
     gameCount.textContent = String(games.length);
+    renderFeatured();
     render();
   })
   .catch(() => {
     gameCount.textContent = "—";
     errorNote.hidden = false;
     resultCount.textContent = "";
+    grid.replaceChildren();
+    featuredRail.replaceChildren();
   });

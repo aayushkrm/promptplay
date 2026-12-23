@@ -1,13 +1,10 @@
 # PromptPlay
 
-PromptPlay collects vibe-coded games. People made these games with AI tools.
-The tools include Claude, ChatGPT, Codex, Cursor, and Gemini.
+PromptPlay is a list of browser games that people made with AI tools such as Claude, ChatGPT, Codex, Cursor, and Gemini.
 
-**Play them all here: https://aayushkrm.github.io/promptplay/**
+Play them at https://aayushkrm.github.io/promptplay/
 
-Open a game link. Play in your browser. You need no download.
-
-The list holds hundreds of games. A Post link gives the X or Reddit source post, when we have one.
+The list has hundreds of games, each with a short description and a play link. Where we have the X or Reddit post, the Post column links to it.
 
 ## Games
 
@@ -962,7 +959,7 @@ The list holds hundreds of games. A Post link gives the X or Reddit source post,
 
 ## Add your game
 
-You made a game with AI? Add it to this list.
+Add a game you made with AI to this list.
 
 1. Open the [submit form](https://github.com/aayushkrm/promptplay/issues/new/choose). Or read [CONTRIBUTING.md](CONTRIBUTING.md) and send a pull request.
 2. Give a short description. One or two sentences.
@@ -999,15 +996,14 @@ To set it up on a fork:
 
 ## Sources and more lists
 
-Many makers share games first on X and Reddit. We found games in posts there.
-We also used these public catalogs:
+Many makers post their games on X and Reddit first, and we found many of ours there. We also used these public catalogs:
 
-- [Claude vs ChatGPT](https://github.com/SubmitGame/Claude-vs-ChatGPT) — a catalog built from X, Reddit, and other sources.
-- [Awesome Games Made with AI](https://github.com/evorjh/awesome-games-made-with-ai) — the Amusehall catalog. Entries link to X posts.
-- [Awesome AI Games](https://github.com/ummydev/awesome-ai-games) — games by model and maker.
-- [Vibe Arcade](https://github.com/yldm-tech/awesome-vibe-games) — games from X posts, with the model for each game.
-- [Awesome AI-Built Games](https://github.com/lappemic/awesome-ai-built-games) — a curated list by genre.
-- [Vibe-coded games](https://vibecodedapps.dev/games/) — games with live links.
+- [Claude vs ChatGPT](https://github.com/SubmitGame/Claude-vs-ChatGPT): a catalog built from X, Reddit, and other sources.
+- [Awesome Games Made with AI](https://github.com/evorjh/awesome-games-made-with-ai): the Amusehall catalog, whose entries link to X posts.
+- [Awesome AI Games](https://github.com/ummydev/awesome-ai-games): games by model and maker.
+- [Vibe Arcade](https://github.com/yldm-tech/awesome-vibe-games): games from X posts, with the model for each game.
+- [Awesome AI-Built Games](https://github.com/lappemic/awesome-ai-built-games): a list sorted by genre.
+- [Vibe-coded games](https://vibecodedapps.dev/games/): games with live links.
 
 We test each play link before we add a game. We keep a game only when the link works.
 

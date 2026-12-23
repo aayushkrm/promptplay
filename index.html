@@ -5,10 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PromptPlay — Vibe-Coded Games</title>
   <meta name="description" content="PromptPlay collects browser games people built with Claude, ChatGPT, Codex, Cursor and other AI tools. Open a card and play.">
+  <meta name="theme-color" content="#050506">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PromptPlay">
+  <meta property="og:title" content="PromptPlay — Vibe-Coded Games">
+  <meta property="og:description" content="946 browser games people built with AI. No download. No sign-up. Just press play.">
+  <meta property="og:url" content="https://aayushkrm.github.io/promptplay/">
+  <meta property="og:image" content="https://media.amusehall.com/capybaras-delivering-food/still.webp?v=612f7b02fa">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PromptPlay — Vibe-Coded Games">
+  <meta name="twitter:description" content="946 browser games people built with AI. No download. No sign-up. Just press play.">
+  <meta name="twitter:image" content="https://media.amusehall.com/capybaras-delivering-food/still.webp?v=612f7b02fa">
+  <link rel="preconnect" href="https://media.amusehall.com">
+  <link rel="preconnect" href="https://submitgame.github.io">
+  <link rel="preconnect" href="https://image.thum.io">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"PromptPlay","url":"https://aayushkrm.github.io/promptplay/","description":"Browser games people built with AI coding tools.","potentialAction":{"@type":"SearchAction","target":"https://aayushkrm.github.io/promptplay/?q={search_term_string}","query-input":"required name=search_term_string"}}
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#games">Skip to games</a>
   <header class="site-header">
     <nav class="header-nav" aria-label="Main">
       <a href="#games">Games</a>
@@ -76,8 +94,8 @@
         <p class="eyebrow">The vibe-coded games library</p>
         <h1 id="hero-heading">Made by AI.<br><span class="outline">Played by you.</span></h1>
         <p class="lede">
-          PromptPlay collects browser games people built with Claude, ChatGPT, Codex, Cursor,
-          and Gemini. No download. No sign-up. Just press play.
+          PromptPlay lists browser games that people built with Claude, ChatGPT, Codex, Cursor,
+          and Gemini. You play them here in the browser, with no download or sign-up.
         </p>
         <p class="hero-actions">
           <a class="button light" href="#games">Browse the games</a>
@@ -99,6 +117,17 @@
     </div>
 
     <div class="wrap">
+      <section class="section featured" aria-labelledby="featured-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Start here</p>
+            <h2 id="featured-heading">Featured games</h2>
+          </div>
+          <p class="featured-hint">Scroll sideways to browse</p>
+        </div>
+        <div id="featured-rail" class="featured-rail" aria-label="Featured games"></div>
+      </section>
+
       <section id="games" class="section" aria-labelledby="games-heading">
         <div class="section-head">
           <div>
@@ -125,14 +154,21 @@
           The game list did not load. Start a local server and try again:
           <code>python3 -m http.server 8000</code>
         </p>
-        <div id="grid" class="grid"></div>
+        <div id="grid" class="grid">
+          <div class="skel-card" aria-hidden="true"></div>
+          <div class="skel-card" aria-hidden="true"></div>
+          <div class="skel-card" aria-hidden="true"></div>
+          <div class="skel-card" aria-hidden="true"></div>
+          <div class="skel-card" aria-hidden="true"></div>
+          <div class="skel-card" aria-hidden="true"></div>
+        </div>
         <p id="empty" class="notice" hidden>No game matches your search. Try a different word or filter.</p>
         <p class="show-more-row"><button id="show-more" type="button" class="button light" hidden>Show more games</button></p>
         <noscript><p class="notice">Turn on JavaScript to load the game list. Or open <a href="games.json">games.json</a>.</p></noscript>
       </section>
 
       <section id="how" class="section" aria-labelledby="how-heading">
-        <p class="eyebrow red">No engine. No problem.</p>
+        <p class="eyebrow red">The process</p>
         <h2 id="how-heading">How vibe coding works</h2>
         <ol class="steps">
           <li>
@@ -141,11 +177,11 @@
           </li>
           <li>
             <strong>Play and fix.</strong>
-            <span>Play the game. Tell the AI what feels wrong. Repeat.</span>
+            <span>Play it, tell the AI what feels wrong, and repeat until it feels right.</span>
           </li>
           <li>
             <strong>Ship the link.</strong>
-            <span>Put the game on the web. Share the link with other people.</span>
+            <span>Publish the game on the web and share the link.</span>
           </li>
         </ol>
       </section>
@@ -153,7 +189,7 @@
       <section id="submit" class="submit" aria-labelledby="submit-heading">
         <p class="eyebrow">Your turn</p>
         <h2 id="submit-heading">Built a game with AI?</h2>
-        <p>Add your game to this list. The game must play in a browser. The AI must write most of the code.
+        <p>Add your game to this list. It needs to play in a browser, with most of the code written by AI.
           Tell us which tool you used.</p>
         <p class="submit-actions">
           <a class="button light" href="https://github.com/aayushkrm/promptplay/issues/new/choose" target="_blank" rel="noopener">Open the submit form</a>
@@ -184,6 +220,7 @@
     <p class="footer-legal">© 2026 PromptPlay contributors. Play links go to the makers’ own sites.</p>
   </footer>
 
+  <button id="to-top" class="to-top" type="button" aria-label="Back to top" hidden>↑</button>
   <script src="app.js"></script>
 </body>
 </html>
