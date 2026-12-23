@@ -434,6 +434,26 @@ a { color: var(--text); }
 }
 .card:hover .tile-img { transform: scale(1.07); }
 
+.tile-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  cursor: pointer;
+}
+.tile-link:focus-visible,
+.featured-link:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+.featured-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  cursor: pointer;
+}
+
 .tile-mono {
   font-family: var(--display);
   font-size: 3.4rem;
@@ -448,6 +468,7 @@ a { color: var(--text); }
 
 .tile-genre {
   position: absolute;
+  z-index: 2;
   top: 0.8rem;
   left: 1rem;
   background: rgba(0, 0, 0, 0.72);
@@ -576,6 +597,7 @@ a { color: var(--text); }
 .featured-card:hover .featured-img { transform: scale(1.05); }
 .featured-info {
   position: absolute;
+  z-index: 2;
   inset: auto 0 0 0;
   padding: 3.2rem 1.5rem 1.35rem;
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.88) 30%, transparent 100%);

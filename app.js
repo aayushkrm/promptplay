@@ -101,6 +101,14 @@ function renderCard(game) {
   const tile = el("div", "tile");
   const [c1, c2] = tileColors(game.genre);
   tile.style.background = "linear-gradient(135deg, " + c1 + ", " + c2 + ")";
+  tile.appendChild(el("span", "tile-mono", monogram(game.title)));
+  tile.appendChild(el("span", "tile-genre", game.genre || "Game"));
+
+  const tileLink = el("a", "tile-link");
+  tileLink.href = game.playUrl;
+  tileLink.target = "_blank";
+  tileLink.rel = "noopener";
+  tileLink.setAttribute("aria-label", "Play " + game.title);
   if (game.thumbnail) {
     const img = el("img", "tile-img");
     img.loading = "lazy";
@@ -110,10 +118,9 @@ function renderCard(game) {
     img.alt = "";
     img.src = game.thumbnail;
     img.addEventListener("error", () => img.remove());
-    tile.appendChild(img);
+    tileLink.appendChild(img);
   }
-  tile.appendChild(el("span", "tile-genre", game.genre || "Game"));
-  tile.appendChild(el("span", "tile-mono", monogram(game.title)));
+  tile.appendChild(tileLink);
   card.appendChild(tile);
 
   const body = el("div", "card-body");
@@ -169,6 +176,11 @@ function renderFeatured() {
     const [c1, c2] = tileColors(game.genre);
     card.style.background = "linear-gradient(135deg, " + c1 + ", " + c2 + ")";
 
+    const featuredLink = el("a", "featured-link");
+    featuredLink.href = game.playUrl;
+    featuredLink.target = "_blank";
+    featuredLink.rel = "noopener";
+    featuredLink.setAttribute("aria-label", "Play " + game.title);
     if (game.thumbnail) {
       const img = el("img", "featured-img");
       img.decoding = "async";
@@ -183,8 +195,9 @@ function renderFeatured() {
       }
       img.src = game.thumbnail;
       img.addEventListener("error", () => img.remove());
-      card.appendChild(img);
+      featuredLink.appendChild(img);
     }
+    card.appendChild(featuredLink);
 
     const info = el("div", "featured-info");
     const tags = el("div", "featured-tags");
