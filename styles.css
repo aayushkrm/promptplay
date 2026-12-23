@@ -382,9 +382,75 @@ a { color: var(--text); }
 .search input:focus { outline: none; border-bottom-color: var(--red); }
 .search input::placeholder { color: #6d6d74; }
 
+.hint {
+  margin: -0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.hint kbd {
+  font-family: var(--body);
+  font-size: 0.78rem;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0.05rem 0.4rem;
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.1rem;
+}
+.select-wrap { display: grid; gap: 0.35rem; }
+.select-wrap > span {
+  font-family: var(--display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.select-wrap select {
+  min-height: 42px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.select-wrap select:hover { border-color: var(--muted); }
+
+.small-btn {
+  min-height: 42px;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.82rem;
+}
+
+.inline-clear {
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 0;
+}
+
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .chips button {
-  padding: 0.5rem 1.05rem;
+  min-height: 42px;
+  padding: 0.55rem 1.05rem;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--muted);
@@ -524,6 +590,12 @@ a { color: var(--text); }
   flex: 1;
   padding: 1.05rem 1.15rem 1.15rem;
 }
+.card-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+.card-title-link:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
 .card h3 {
   margin: 0;
   font-family: var(--display);
@@ -849,6 +921,7 @@ a { color: var(--text); }
   .header-nav { display: none; }
   .hero { min-height: 88vh; }
   .hero-collage { display: none; }
+  .controls { position: static; backdrop-filter: none; }
   .hero-inner { padding-top: 5rem; }
   .submit { padding: 2.5rem 1.5rem; }
 }

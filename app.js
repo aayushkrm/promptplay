@@ -10,6 +10,11 @@ const gameCount = document.getElementById("game-count");
 const moreButton = document.getElementById("show-more");
 const featuredRail = document.getElementById("featured-rail");
 const toTopButton = document.getElementById("to-top");
+const genreSelect = document.getElementById("genre-filter");
+const sortSelect = document.getElementById("sort-select");
+const clearButton = document.getElementById("clear-filters");
+const emptyClearButton = document.getElementById("empty-clear");
+const randomButton = document.getElementById("random-game");
 
 const FEATURED_TITLES = [
   "A Game About Capybaras Delivering Food",
@@ -23,6 +28,8 @@ const FEATURED_TITLES = [
 
 let games = [];
 let activeFilter = "all";
+let activeGenre = "all";
+let activeSort = "title-asc";
 let visibleLimit = 60;
 
 const FILTERS = {
@@ -43,6 +50,7 @@ function toolText(game) {
 function matches(game) {
   const query = searchInput.value.trim().toLowerCase();
   if (!FILTERS[activeFilter](toolText(game))) return false;
+  if (activeGenre !== "all" && (game.genre || "Game") !== activeGenre) return false;
   if (!query) return true;
   const haystack = [
     game.title,
@@ -125,7 +133,13 @@ function renderCard(game) {
 
   const body = el("div", "card-body");
   card.appendChild(body);
-  body.appendChild(el("h3", null, game.title));
+  const heading = el("h3");
+  const titleLink = el("a", "card-title-link", game.title);
+  titleLink.href = game.playUrl;
+  titleLink.target = "_blank";
+  titleLink.rel = "noopener";
+  heading.appendChild(titleLink);
+  body.appendChild(heading);
   body.appendChild(el("p", null, game.description));
 
   const badges = el("div", "badges");
@@ -163,6 +177,97 @@ function renderCard(game) {
   body.appendChild(links);
 
   return card;
+}
+
+function applySort(list) {
+  const out = [...list];
+  if (activeSort === "title-desc") {
+    out.sort((a, b) => (b.title || "").localeCompare(a.title || ""));
+  } else if (activeSort === "genre") {
+    out.sort(
+      (a, b) =>
+        (a.genre || "").localeCompare(b.genre || "") ||
+        (a.title || "").localeCompare(b.title || ""),
+    );
+  } else {
+    out.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+  }
+  return out;
+}
+
+function buildGenreOptions() {
+  const counts = new Map();
+  games.forEach((g) => {
+    const genre = g.genre || "Game";
+    counts.set(genre, (counts.get(genre) || 0) + 1);
+  });
+  [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .forEach(([genre, count]) => {
+      const option = document.createElement("option");
+      option.value = genre;
+      option.textContent = genre + " (" + count + ")";
+      genreSelect.appendChild(option);
+    });
+}
+
+function updateChipCounts() {
+  chips.forEach((chip) => {
+    if (!chip.dataset.label) chip.dataset.label = chip.textContent.trim();
+    const filter = chip.dataset.filter;
+    const count = games.filter((g) => FILTERS[filter](toolText(g))).length;
+    chip.textContent = chip.dataset.label + " (" + count + ")";
+  });
+}
+
+function getStored(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem("pp-filter", activeFilter);
+    localStorage.setItem("pp-genre", activeGenre);
+    localStorage.setItem("pp-sort", activeSort);
+  } catch {
+    /* storage can be unavailable in private windows */
+  }
+  const params = new URLSearchParams();
+  const query = searchInput.value.trim();
+  if (query) params.set("q", query);
+  if (activeFilter !== "all") params.set("tool", activeFilter);
+  if (activeGenre !== "all") params.set("genre", activeGenre);
+  if (activeSort !== "title-asc") params.set("sort", activeSort);
+  const qs = params.toString();
+  window.history.replaceState(null, "", qs ? "?" + qs : window.location.pathname);
+}
+
+function hasActiveFilters() {
+  return (
+    searchInput.value.trim() !== "" ||
+    activeFilter !== "all" ||
+    activeGenre !== "all" ||
+    activeSort !== "title-asc"
+  );
+}
+
+function resetFilters() {
+  searchInput.value = "";
+  activeFilter = "all";
+  activeGenre = "all";
+  activeSort = "title-asc";
+  chips.forEach((c) =>
+    c.setAttribute("aria-pressed", String(c.dataset.filter === "all")),
+  );
+  genreSelect.value = "all";
+  sortSelect.value = "title-asc";
+  visibleLimit = 60;
+  saveState();
+  render();
 }
 
 function renderFeatured() {
@@ -225,7 +330,8 @@ function renderFeatured() {
 }
 
 function render() {
-  const filtered = games.filter(matches);
+  const filtered = applySort(games.filter(matches));
+  clearButton.hidden = !hasActiveFilters();
   const visible = filtered.slice(0, visibleLimit);
   grid.replaceChildren(
     ...visible.map((game, index) => {
@@ -249,6 +355,7 @@ chips.forEach((chip) => {
       c.setAttribute("aria-pressed", String(c === chip)),
     );
     visibleLimit = 60;
+    saveState();
     render();
   });
 });
@@ -258,8 +365,42 @@ searchInput.addEventListener("input", () => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => {
     visibleLimit = 60;
+    saveState();
     render();
   }, 120);
+});
+
+genreSelect.addEventListener("change", () => {
+  activeGenre = genreSelect.value;
+  visibleLimit = 60;
+  saveState();
+  render();
+});
+
+sortSelect.addEventListener("change", () => {
+  activeSort = sortSelect.value;
+  visibleLimit = 60;
+  saveState();
+  render();
+});
+
+clearButton.addEventListener("click", resetFilters);
+emptyClearButton.addEventListener("click", resetFilters);
+
+randomButton.addEventListener("click", () => {
+  const pool = games.filter(matches);
+  if (!pool.length) return;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  window.open(pick.playUrl, "_blank", "noopener");
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+  const tag = document.activeElement?.tagName;
+  if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+  event.preventDefault();
+  searchInput.focus();
+  searchInput.select();
 });
 
 const initialQuery = new URLSearchParams(window.location.search).get("q");
@@ -291,6 +432,33 @@ fetch("games.json")
   .then((data) => {
     games = Array.isArray(data) ? data : [];
     gameCount.textContent = String(games.length);
+    buildGenreOptions();
+    updateChipCounts();
+
+    const params = new URLSearchParams(window.location.search);
+    const toolParam = params.get("tool");
+    const storedTool = getStored("pp-filter");
+    if (toolParam && FILTERS[toolParam]) activeFilter = toolParam;
+    else if (storedTool && FILTERS[storedTool]) activeFilter = storedTool;
+
+    const genreValues = [...genreSelect.options].map((o) => o.value);
+    const genreParam = params.get("genre");
+    const storedGenre = getStored("pp-genre");
+    if (genreParam && genreValues.includes(genreParam)) activeGenre = genreParam;
+    else if (storedGenre && genreValues.includes(storedGenre)) activeGenre = storedGenre;
+
+    const sortValues = ["title-asc", "title-desc", "genre"];
+    const sortParam = params.get("sort");
+    const storedSort = getStored("pp-sort");
+    if (sortValues.includes(sortParam)) activeSort = sortParam;
+    else if (sortValues.includes(storedSort)) activeSort = storedSort;
+
+    chips.forEach((c) =>
+      c.setAttribute("aria-pressed", String(c.dataset.filter === activeFilter)),
+    );
+    genreSelect.value = activeGenre;
+    sortSelect.value = activeSort;
+
     renderFeatured();
     render();
   })
