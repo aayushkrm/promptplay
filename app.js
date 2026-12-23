@@ -89,6 +89,15 @@ function renderCard(game) {
   const tile = el("div", "tile");
   const [c1, c2] = tileColors(game.genre);
   tile.style.background = "linear-gradient(135deg, " + c1 + ", " + c2 + ")";
+  if (game.thumbnail) {
+    const img = el("img", "tile-img");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.alt = "";
+    img.src = game.thumbnail;
+    img.addEventListener("error", () => img.remove());
+    tile.appendChild(img);
+  }
   tile.appendChild(el("span", "tile-genre", game.genre || "Game"));
   tile.appendChild(el("span", "tile-mono", monogram(game.title)));
   card.appendChild(tile);

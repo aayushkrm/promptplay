@@ -26,6 +26,7 @@ Copy this shape. Replace the values with your values.
 - `title` — the name of the game.
 - `description` — one or two short sentences.
 - `playUrl` — the link where people play the game. The link must work.
+- `thumbnail` — the image the site shows on the game card. Leave it out for a new game. A maintainer fills it in.
 - `sourceUrl` — the code link. Use `null` if you have no code link.
 - `builtWith` — the AI tools you used, such as `Claude`, `ChatGPT`, `Codex`, `Cursor`, or `Gemini`. Use an empty list `[]` if you do not state a tool.
 - `genre` — one word, such as `Puzzle`, `Racing`, or `Shooter`.
